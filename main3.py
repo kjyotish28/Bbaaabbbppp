@@ -702,18 +702,24 @@ def _jihad_terminal_wizard():
     _jihad_clear()
     _jihad_banner()
     print()
-    _jihad_box("STEP 1 · LAUNCH MODE", [
-        f"{J.EMERALD}[1]{J.R} {J.B}{J.ICE}Create 4 Accounts{J.R} {J.SLATE}(Full 4-Bot Squad){J.R}",
-        f"{J.AMBER}[2]{J.R} {J.B}{J.ICE}Load Saved Accounts{J.R} {J.SLATE}(accounts.json){J.R}",
-    ], color=J.CYAN)
+    create_counts = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52]
+    mode_emojis = ["🚀", "⚡", "🔥", "🎯", "🛡️", "💠", "🌟", "🎮", "🏆", "💎", "👑", "✨", "🚀"]
+    mode_lines = [
+        f"{J.EMERALD}[{idx:02d}]{J.R} {mode_emojis[idx - 1]} {J.B}{J.ICE}Create {count} Accounts{J.R} {J.SLATE}({count} Bots){J.R}"
+        for idx, count in enumerate(create_counts, 1)
+    ]
+    mode_lines.append(
+        f"{J.AMBER}[14]{J.R} 📂 {J.B}{J.ICE}Load Saved Accounts{J.R} {J.SLATE}(accounts.json){J.R}"
+    )
+    _jihad_box("STEP 1 · LAUNCH MODE", mode_lines, color=J.CYAN)
     print()
 
     while True:
-        ch = _jihad_ask(f"{J.ICE}Select Mode{J.R} {J.VIOLET}(1 / 2){J.R} : ")
-        if ch == "1":
-            total = 4
+        ch = _jihad_ask(f"{J.ICE}Enter option number{J.R} {J.VIOLET}(1-14){J.R} {J.SLATE}e.g. 3 = Create 12 Bots, 14 = Load Saved{J.R} : ")
+        if ch.isdigit() and 1 <= int(ch) <= len(create_counts):
+            total = create_counts[int(ch) - 1]
             break
-        if ch == "2":
+        if ch == "14":
             existing_accs = _jihad_load_existing_accounts()
             if existing_accs:
                 team_cnt = max(1, (len(existing_accs) + TEAM_SIZE - 1) // TEAM_SIZE)
@@ -724,7 +730,7 @@ def _jihad_terminal_wizard():
             print()
             _jihad_warn("☢️कोई अकाउंट नहीं मिला! / No account found in accounts.json!")
             continue
-        _jihad_warn("⚠️गलत विकल्प! 1 या 2 चुनें। / Invalid option! Enter 1 or 2.")
+        _jihad_warn("❌ Invalid option! Enter 1-13 to create bots, or 14 to load saved accounts. Example: 3 = Create 12 Bots.")
 
     print()
     _jihad_box("STEP 2 · SERVER REGION", [
